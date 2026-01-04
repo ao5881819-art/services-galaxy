@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="description" content="Service Galaxy - Digital Excellence Agency">
+<meta name="keywords" content="digital services, social media, marketing">
+<meta name="author" content="Service Galaxy">
+<title>service galaxy | تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.auth-box{
+  width:450px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius:20px;
+  padding:40px 35px;
+  box-shadow:0 0 40px rgba(52,152,219,.35);
+}
+.logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  font-size:30px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.logo-icon{
+  width:44px;height:44px;
+  border-radius:50%;
+  border:2px solid #3498db;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-desc{
+  text-align:center;
+  color:#ccc;
+  margin-bottom:25px;
+  font-size:14px;
+}
+.switch{
+  display:flex;
+  background:#0b0b0b;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.switch button{
+  flex:1;
+  padding:12px;
+  background:none;
+  border:none;
+  color:#aaa;
+  cursor:pointer;
+}
+.switch button.active{
+  background:#3498db;
+  color:#fff;
+}
+form{display:none}
+form.active{display:block}
+input{
+  width:100%;
+  padding:13px;
+  margin-bottom:6px;
+  background:#0b0b0b;
+  border:none;
+  border-radius:8px;
+  color:#fff;
+  text-align: right;
+  direction: rtl;
+}
+input[type="email"], input[type="tel"], input[type="password"] {
+  text-align: right;
+  direction: rtl;
+}
+input::placeholder {
+  text-align: right;
+  direction: rtl;
+}
+.input-error{
+  color:#ff6b6b;
+  font-size:12px;
+  margin-bottom:10px;
+  display:none;
+}
+.submit-btn{
+  width:100%;
+  padding:14px;
+  background:#3498db;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.submit-btn:hover{
+  background:#2980b9;
+  transform: translateY(-2px);
+}
+.alert{
+  margin-top:15px;
+  text-align:center;
+  font-size:14px;
+  display:none;
+}
+.alert.success{color:#6aff9c}
+.alert.error{color:#ff6b6b}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+</head>
+
+<body>
+
+<!-- Snow Background -->
+<div id="snow-bg"></div>
+
+<div class="auth-box">
+
+<div class="logo">
+  <div class="logo-icon">✨</div>
+  <span>service galaxy</span>
+</div>
+<div class="logo-desc">Digital Excellence Agency</div>
+
+<div class="switch">
+  <button id="loginBtn" class="active">تسجيل الدخول</button>
+  <button id="registerBtn">إنشاء حساب</button>
+</div>
+
+<!-- تسجيل الدخول -->
+<form id="loginForm" class="active">
+  <input type="email" id="loginEmail" placeholder="البريد الإلكتروني">
+  <div class="input-error" id="loginEmailError"></div>
+
+  <input type="password" id="loginPass" placeholder="كلمة المرور">
+  <div class="input-error" id="loginPassError"></div>
+
+  <button type="submit" class="submit-btn" onclick="handleLogin(event)">دخول</button>
+  
+</form>
+
+<!-- إنشاء حساب -->
+<form id="registerForm">
+  <input id="regUser" placeholder="اسم المستخدم">
+  <div class="input-error" id="regUserError"></div>
+
+  <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
+  <div class="input-error" id="regEmailError"></div>
+
+
+  <input type="password" id="regPass" placeholder="كلمة المرور">
+  <div class="input-error" id="regPassError"></div>
+
+  <input type="password" id="regPass2" placeholder="تأكيد كلمة المرور">
+  <div class="input-error" id="regPass2Error"></div>
+
+  <button type="submit" class="submit-btn">إنشاء الحساب</button>
+</form>
+
+<!-- إعادة تعيين كلمة المرور -->
+<form id="resetForm">
+  <input type="email" id="resetEmail" placeholder="البريد الإلكتروني">
+  <div class="input-error" id="resetEmailError"></div>
+
+  <button type="submit" class="submit-btn">إرسال رابط إعادة التعيين</button>
+  
+  <div style="text-align: center; margin-top: 15px;">
+    <a href="#" id="backToLoginLink" style="color: #3498db; text-decoration: none; font-size: 14px;">
+      العودة لتسجيل الدخول
+    </a>
+  </div>
+</form>
+
+
+<div class="alert success" id="successMsg"></div>
+<div class="alert error" id="errorMsg"></div>
+
+<!-- Custom Dialog -->
+<div id="customDialog" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+  <div style="background: #1a1a2e; padding: 30px; border-radius: 15px; text-align: center; max-width: 400px; width: 90%;">
+    <h3 style="color: #fff; margin-bottom: 20px;">كلمة المرور غير صحيحة</h3>
+    <p style="color: #ccc; margin-bottom: 25px;">ماذا تريد أن تفعل؟</p>
+    <div style="display: flex; gap: 15px; justify-content: center;">
+      <button id="rememberPasswordBtn" style="background: #3498db; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer;">تذكر كلمة المرور</button>
+      <button id="confirmDeleteBtn" style="background: #e74c3c; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer;">حذف الحساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Dialog -->
+<div id="deleteConfirmDialog" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1001; justify-content: center; align-items: center;">
+  <div style="background: #1a1a2e; padding: 30px; border-radius: 15px; text-align: center; max-width: 400px; width: 90%;">
+    <h3 style="color: #fff; margin-bottom: 20px;">هل أنت متأكد؟</h3>
+    <p style="color: #ccc; margin-bottom: 25px;">هل أنت متأكد أنك تريد حذف حسابك؟</p>
+    <div style="display: flex; gap: 15px; justify-content: center;">
+      <button id="cancelDeleteBtn" style="background: #95a5a6; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer;">لا</button>
+      <button id="executeDeleteBtn" onclick="executeDeleteDirect()" style="background: #e74c3c; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer;">نعم</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// انتظر حتى يتم تحميل الصفحة بالكامل
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Page loaded successfully');
+  
+const loginBtn = document.getElementById("loginBtn");
+const registerBtn = document.getElementById("registerBtn");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const successMsg = document.getElementById("successMsg");
+const errorMsg = document.getElementById("errorMsg");
+const loginEmail = document.getElementById("loginEmail");
+const loginPass = document.getElementById("loginPass");
+const regUser = document.getElementById("regUser");
+const regEmail = document.getElementById("regEmail");
+const regPass = document.getElementById("regPass");
+const regPass2 = document.getElementById("regPass2");
+
+const loginEmailError = document.getElementById("loginEmailError");
+const loginPassError = document.getElementById("loginPassError");
+const regUserError = document.getElementById("regUserError");
+const regEmailError = document.getElementById("regEmailError");
+const regPassError = document.getElementById("regPassError");
+const regPass2Error = document.getElementById("regPass2Error");
+
+// Reset form elements
+const resetForm = document.getElementById("resetForm");
+const resetEmail = document.getElementById("resetEmail");
+const resetEmailError = document.getElementById("resetEmailError");
+const backToLoginLink = document.getElementById("backToLoginLink");
+
+
+
+// التحقق من وجود العناصر قبل إضافة الأحداث
+if (loginBtn && registerBtn && loginForm && registerForm && resetForm) {
+  console.log('جميع العناصر تم العثور عليها بنجاح');
+  loginBtn.onclick = () => { console.log('تم الضغط على زر تسجيل الدخول'); switchForm("login"); };
+  registerBtn.onclick = () => { console.log('تم الضغط على زر إنشاء حساب'); switchForm("register"); };
+  
+  // Back to login link
+  if (backToLoginLink) {
+    backToLoginLink.onclick = (e) => { 
+      e.preventDefault(); 
+      console.log('تم الضغط على رابط العودة لتسجيل الدخول'); 
+      switchForm("login"); 
+    };
+  }
+  
+  // IMMEDIATELY add event listeners to login form
+  loginForm.addEventListener('submit', function(e) {
+    console.log('Submit event triggered');
+    e.preventDefault();
+    handleLogin(e);
+  });
+  
+  // Add click listener to form itself
+  loginForm.addEventListener('click', function(e) {
+    if (e.target.type === 'submit' || e.target.tagName === 'BUTTON') {
+      console.log('Click on login form button');
+      e.preventDefault();
+      handleLogin(e);
+    }
+  });
+  
+// Add event listeners to dialog buttons
+  const rememberBtn = document.getElementById('rememberPasswordBtn');
+  const deleteBtn = document.getElementById('confirmDeleteBtn');
+  const cancelBtn = document.getElementById('cancelDeleteBtn');
+  const executeBtn = document.getElementById('executeDeleteBtn');
+  
+  if (rememberBtn) {
+    rememberBtn.onclick = function() {
+      document.getElementById('customDialog').style.display = 'none';
+      // Also hide the error message
+      loginPassError.style.display = 'none';
+    };
+  }
+  
+  if (deleteBtn) {
+    deleteBtn.onclick = function() {
+      document.getElementById('customDialog').style.display = 'none';
+      document.getElementById('deleteConfirmDialog').style.display = 'flex';
+    };
+  }
+  
+  if (cancelBtn) {
+    cancelBtn.onclick = function() {
+      document.getElementById('deleteConfirmDialog').style.display = 'none';
+      clearAll();
+    };
+  }
+  
+  if (executeBtn) {
+    executeBtn.onclick = function() {
+      document.getElementById('deleteConfirmDialog').style.display = 'none';
+      
+      // استخدام البريد الإلكتروني المدخل مباشرة
+      const email = loginEmail.value;
+      const users = JSON.parse(localStorage.getItem('users') || '{}');
+      
+      console.log('Email to delete:', email);
+      console.log('Users found:', users);
+      
+      // حذف المستخدم سواء وجدناه أو لا
+      if (users[email]) {
+        delete users[email];
+        localStorage.setItem('users', JSON.stringify(users));
+        console.log('User deleted from users');
+      }
+      
+      // حذف المستخدم الحالي إذا كان هو نفسه
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      if (currentUser.email === email) {
+        localStorage.removeItem('user');
+        console.log('Current user deleted');
+      }
+      
+      // إظهار رسالة النجاح دائماً
+      successMsg.innerText = '✔ تم حذف الحساب بنجاح';
+      successMsg.style.display = 'block';
+      
+      // مسح جميع الحقول وإخفاء الرسائل الحمراء
+      loginEmail.value = '';
+      loginPass.value = '';
+      regUser.value = '';
+      regEmail.value = '';
+      regPass.value = '';
+      regPass2.value = '';
+      resetEmail.value = '';
+      
+      // إخفاء جميع رسائل الخطأ
+      document.querySelectorAll(".input-error").forEach(e=>e.style.display="none");
+      
+      setTimeout(() => {
+        switchForm('login');
+        clearAll();
+        loginEmail.value = '';
+        loginPass.value = '';
+      }, 2000);
+    };
+  }
+  
+} else {
+  console.error('بعض العناصر غير موجودة في الصفحة');
+}
+
+function switchForm(type){
+  document.querySelectorAll("form").forEach(f=>f.classList.remove("active"));
+  document.querySelectorAll(".switch button").forEach(b=>b.classList.remove("active"));
+  clearAll();
+  if(type==="login"){loginForm.classList.add("active"); loginBtn.classList.add("active");}
+  else if(type==="register"){registerForm.classList.add("active"); registerBtn.classList.add("active");}
+  else if(type==="reset"){resetForm.classList.add("active");}
+}
+
+function clearAll(){
+  document.querySelectorAll(".input-error").forEach(e=>e.style.display="none");
+  successMsg.style.display="none";
+  errorMsg.style.display="none";
+}
+
+const validUser = u => /^[\p{L}\s]{3,}$/u.test(u); // السماح بالحروف من أي لغة والمسافات فقط
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); // التحقق من صحة البريد الإلكتروني
+const validPass = p => p.length >= 8; // 8 أحرف على الأقل فقط
+
+// إنشاء حساب
+registerForm.addEventListener('submit', function(e) {
+  console.log('تم إرسال نموذج إنشاء الحساب');
+  e.preventDefault(); clearAll();
+  if(!validUser(regUser.value)){
+    console.log('خطأ في اسم المستخدم');
+    regUserError.innerText = "الاسم يجب أن يكون مكونا من 3 أحرف على الأقل من أي لغة ويسمح بالمسافات";
+    regUserError.style.display="block";
+    return;
+  }
+  if(!validEmail(regEmail.value)){
+    console.log('خطأ في البريد الإلكتروني');
+    regEmailError.innerText = "أدخل بريد إلكتروني صحيح (example@domain.com)";
+    regEmailError.style.display="block";
+    return;
+  }
+  if(!validPass(regPass.value)){
+    console.log('خطأ في كلمة المرور');
+    regPassError.innerText = "كلمة المرور يجب أن تكون مكونة من 8 أحرف على الأقل";
+    regPassError.style.display="block";
+    return;
+  }
+  if(regPass.value !== regPass2.value){
+    console.log('خطأ في تطابق كلمة المرور');
+    regPass2Error.innerText = "كلمتا المرور غير متطابقتين";
+    regPass2Error.style.display="block";
+    return;
+  }
+  
+  console.log('جميع البيانات صحيحة، بدء تسجيل المستخدم');
+  
+  // بيانات المستخدم
+  const userData = {
+    name: regUser.value,
+    email: regEmail.value,
+    password: regPass.value,
+    createdAt: new Date().toISOString()
+  };
+  
+  // حفظ في localStorage
+  localStorage.setItem("user", JSON.stringify(userData));
+  
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  users[regEmail.value] = userData;
+  localStorage.setItem('users', JSON.stringify(users));
+  
+  console.log('تم حفظ بيانات المستخدم في localStorage');
+  successMsg.innerText = "✔ تم إنشاء الحساب بنجاح!";
+  successMsg.style.display = "block";
+  setTimeout(() => { 
+    window.location.href = "choose-services.html"; 
+  }, 1200);
+});
+
+// Show dialog on EVERY login button click
+loginForm.addEventListener('submit', function(e) {
+  console.log('تم إرسال نموذج تسجيل الدخول');
+  e.preventDefault(); 
+  handleLogin(e);
+});
+
+// Show message for any login attempt
+loginEmail.addEventListener('blur', function() {
+  if (loginEmail.value && !validEmail(loginEmail.value)) {
+    loginEmailError.innerText = "أدخل بريد إلكتروني صحيح";
+    loginEmailError.style.display="block";
+  } else {
+    loginEmailError.style.display="none";
+  }
+});
+
+loginPass.addEventListener('blur', function() {
+  if (loginPass.value && loginPass.value.length < 8) {
+    loginPassError.innerText = "كلمة المرور يجب أن تكون 8 أحرف على الأقل";
+    loginPassError.style.display="block";
+  } else if (loginEmail.value && loginPass.value) {
+    loginPassError.innerText = "هذا البريد غير مسجل. يرجى إنشاء حساب جديد";
+    loginPassError.style.display="block";
+  } else {
+    loginPassError.style.display="none";
+  }
+});
+
+// حذف الحساب
+function deleteAccount() {
+  const email = prompt('أدخل بريدك الإلكتروني لتأكيد الحذف:');
+  if (!email) return;
+  
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  
+  if (users[email]) {
+    delete users[email];
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    // حذف المستخدم الحالي إذا كان هو نفسه
+    const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+    if (currentUser.email === email) {
+      localStorage.removeItem('user');
+    }
+    
+    successMsg.innerText = '✔ تم حذف الحساب بنجاح';
+    successMsg.style.display = 'block';
+    
+    setTimeout(() => {
+      switchForm('login');
+      clearAll();
+    }, 2000);
+  } else {
+    errorMsg.innerText = 'هذا البريد الإلكتروني غير مسجل';
+    errorMsg.style.display = 'block';
+  }
+}
+
+// Dialog functions
+let currentEmail = '';
+
+function handleLogin(event) {
+  event.preventDefault();
+  
+  // Clear previous errors
+  loginEmailError.style.display = "none";
+  loginPassError.style.display = "none";
+  
+  // Check if email field is filled and valid
+  if (!loginEmail.value || !validEmail(loginEmail.value)) {
+    loginEmailError.innerText = "أدخل بريد إلكتروني صحيح";
+    loginEmailError.style.display = "block";
+    return;
+  }
+  
+  // Check if password field is filled
+  if (!loginPass.value) {
+    loginPassError.innerText = "يرجى إدخال كلمة المرور";
+    loginPassError.style.display = "block";
+    return;
+  }
+  
+  // Check password length
+  if (loginPass.value.length < 8) {
+    loginPassError.innerText = "كلمة المرور يجب أن تكون 8 أحرف على الأقل";
+    loginPassError.style.display = "block";
+    return;
+  }
+  
+  // If all validations pass, show password error (simulating wrong password)
+  // This assumes the email exists but password is wrong
+  currentEmail = loginEmail.value;
+  document.getElementById('customDialog').style.display = 'flex';
+  
+  // Show password error message (not email error)
+  loginPassError.innerText = "كلمة المرور غير صحيحة. يرجى تذكر كلمة المرور أو حذف الحساب";
+  loginPassError.style.display = "block";
+  
+  // Clear any email error
+  loginEmailError.style.display = "none";
+}
+
+function showLoginErrorDialog(email) {
+  // Check if email field is filled and valid
+  if (!loginEmail.value || !validEmail(loginEmail.value)) {
+    loginEmailError.innerText = "أدخل بريد إلكتروني صحيح";
+    loginEmailError.style.display="block";
+    return;
+  }
+  
+  // Check if password field is filled
+  if (!loginPass.value) {
+    loginPassError.innerText = "يرجى إدخال كلمة المرور";
+    loginPassError.style.display="block";
+    return;
+  }
+  
+  // Check password length
+  if (loginPass.value.length < 8) {
+    loginPassError.innerText = "كلمة المرور يجب أن تكون 8 أحرف على الأقل";
+    loginPassError.style.display="block";
+    return;
+  }
+  
+  // If email is valid but login fails, the password is wrong
+  // Only show dialog if fields are valid
+  currentEmail = email;
+  document.getElementById('customDialog').style.display = 'flex';
+  
+  // Show password error message (not email error)
+  loginPassError.innerText = "كلمة المرور غير صحيحة. يرجى تذكر كلمة المرور أو حذف الحساب";
+  loginPassError.style.display="block";
+  
+  // Clear any email error
+  loginEmailError.style.display="none";
+}
+
+function rememberPassword() {
+  document.getElementById('customDialog').style.display = 'none';
+  // Clear password error when user chooses to remember
+  loginPassError.style.display="none";
+  loginPassError.innerText = "";
+  
+  // Focus on password field for user to try again
+  loginPass.focus();
+}
+
+function confirmDeleteAccount() {
+  document.getElementById('customDialog').style.display = 'none';
+  document.getElementById('deleteConfirmDialog').style.display = 'flex';
+}
+
+function cancelDelete() {
+  document.getElementById('deleteConfirmDialog').style.display = 'none';
+  clearAll();
+}
+
+function executeDeleteDirect() {
+  document.getElementById('deleteConfirmDialog').style.display = 'none';
+  
+  // Clear fields immediately
+  loginEmail.value = '';
+  loginPass.value = '';
+  
+  // Show success message
+  successMsg.innerText = '✔ تم الحذف بنجاح';
+  successMsg.style.display = 'block';
+  
+  // Hide error message
+  loginPassError.style.display = 'none';
+  
+  // Try to delete from localStorage (optional)
+  try {
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+    if (users[currentEmail]) {
+      delete users[currentEmail];
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+  } catch(e) {
+    // Ignore errors
+  }
+}
+
+function executeDelete() {
+  alert('تم الضغط على نعم');
+  document.getElementById('deleteConfirmDialog').style.display = 'none';
+  
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  
+  if (users[currentEmail]) {
+    delete users[currentEmail];
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    // حذف المستخدم الحالي إذا كان هو نفسه
+    const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+    if (currentUser.email === currentEmail) {
+      localStorage.removeItem('user');
+    }
+    
+    successMsg.innerText = '✔ تم حذف حسابك بنجاح';
+    successMsg.style.display = 'block';
+    
+    setTimeout(() => {
+      switchForm('login');
+      clearAll();
+      loginEmail.value = '';
+      loginPass.value = '';
+    }, 2000);
+  }
+}
+
+// إعادة تعيين كلمة المرور
+resetForm.addEventListener('submit', function(e) {
+  e.preventDefault(); clearAll();
+  
+  if(!validEmail(resetEmail.value)){
+    resetEmailError.innerText = "أدخل بريد إلكتروني صحيح";
+    resetEmailError.style.display="block";
+    return;
+  }
+  
+  // التحقق من وجود البريد في قاعدة البيانات
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  
+  if(users[resetEmail.value]){
+    successMsg.innerText = "تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني (هذا فقط للعرض)";
+    successMsg.style.display="block";
+    
+    // العودة لتسجيل الدخول بعد 3 ثواني
+    setTimeout(() => {
+      switchForm("login");
+      clearAll();
+    }, 3000);
+  } else {
+    errorMsg.innerText = "هذا البريد الإلكتروني غير مسجل";
+    errorMsg.style.display="block";
+  }
+});
+
+}); // إغلاق DOMContentLoaded
+</script>
+
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>service galaxy | أدوات تحليل وتقييم المحتوى</title>
+<meta name="description" content="Service Galaxy - Digital Excellence Agency">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+  color:#3498db;
+  direction:rtl;
+  overflow-x:hidden;
+  min-height:100vh
+}
+.hero{
+  text-align:center;
+  padding:80px 20px 100px;
+}
+.site-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  color:#3498db;
+  font-size:32px;
+  font-weight:700;
+  margin-bottom:30px;
+  text-shadow: 0 0 20px rgba(52,152,219,0.8);
+}
+.site-logo .logo-icon{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  border:2px solid #3498db;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  font-weight:700;
+  background:rgba(0,0,0,0.8);
+  box-shadow:0 0 15px rgba(52,152,219,0.9);
+}
+.hero h1{
+  font-size:44px;
+  color:#3498db;
+  margin-bottom:15px;
+}
+.hero p{
+  max-width:900px;
+  margin:auto;
+  line-height:1.9;
+  color:#ccc;
+  font-size:18px;
+}
+.hero button{
+  margin-top:30px;
+  padding:16px 55px;
+  background:#3498db;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+.hero button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 35px rgba(52,152,219,.7);
+}
+.section{
+  padding:60px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+.section h2{
+  text-align:center;
+  font-size:36px;
+  color:#3498db;
+  margin-bottom:25px;
+}
+.section .desc{
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+  color:#ccc;
+  line-height:1.9;
+  font-size:17px;
+}
+.cards{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.card{
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(52,152,219,0.15);
+  padding:32px 24px;
+  border-radius:25px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:.5s;
+  box-shadow: 0 10px 40px rgba(52,152,219,0.15);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:-100%;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,transparent,#3498db,transparent);
+  transition:.6s;
+}
+.card:hover::before{top:100%}
+.card:hover{
+  transform:translateY(-14px);
+  box-shadow:0 0 40px rgba(52,152,219,.7);
+}
+.card h3{
+  color:#3498db;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.card p{
+  color:#ccc;
+  line-height:1.8;
+  font-size:15px;
+}
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:30px;
+}
+.stat-card{
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(52,152,219,0.15);
+  padding:24px 28px;
+  border-radius:20px;
+  text-align:center;
+  width:220px;
+  box-shadow:0 0 35px rgba(52,152,219,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow:0 5px 40px rgba(52,152,219,0.4);
+}
+.stat-card h3{
+  color:#3498db;
+  font-size:22px;
+  margin-bottom:10px;
+}
+.stat-card p{
+  color:#ccc;
+  font-size:16px;
+}
+.reviews{
+  margin-top:50px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+.review-card{
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(52,152,219,0.15);
+  padding:24px;
+  border-radius:20px;
+  box-shadow:0 0 35px rgba(52,152,219,0.25);
+  color:#ccc;
+  transition: transform 0.3s ease;
+}
+.review-card:hover {
+  transform: translateY(-3px);
+}
+.review-card h4{
+  color:#3498db;
+  margin-bottom:8px;
+}
+.review-card p{
+  font-size:14px;
+  line-height:1.6;
+}
+footer{
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(52,152,219,0.3);
+  padding:40px;
+  text-align:center;
+  color:#aaa;
+  font-size:14px;
+}
+.animated-bg {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+}
+.animated-bg::before {
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle, rgba(52,152,219,0.05) 0%, transparent 70%);
+  animation: rotate 30s linear infinite;
+}
+.animated-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(52,152,219,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(46,204,113,0.03) 0%, transparent 50%);
+  animation: pulse 6s ease-in-out infinite;
+}
+.social-icons-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  overflow: hidden;
+}
+.social-icon {
+  position: absolute;
+  font-size: 50px;
+  opacity: 0.4;
+  animation: floatIcon 20s ease-in-out infinite;
+  pointer-events: none;
+}
+.social-icon:nth-child(1) { top: 10%; left: 10%; color: #1877F2; animation-delay: 0s; }
+.social-icon:nth-child(2) { top: 20%; right: 15%; color: #E4405F; animation-delay: 2s; }
+.social-icon:nth-child(3) { bottom: 30%; left: 20%; color: #1DA1F2; animation-delay: 4s; }
+.social-icon:nth-child(4) { top: 40%; right: 25%; color: #FF0000; animation-delay: 6s; }
+.social-icon:nth-child(5) { bottom: 20%; right: 10%; color: #25D366; animation-delay: 8s; }
+.social-icon:nth-child(6) { top: 60%; left: 30%; color: #0088cc; animation-delay: 10s; }
+.social-icon:nth-child(7) { bottom: 40%; left: 40%; color: #FFA500; animation-delay: 12s; }
+.social-icon:nth-child(8) { top: 30%; left: 50%; color: #BD081C; animation-delay: 14s; }
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.4; }
+  25% { transform: translateY(-20px) rotate(90deg) scale(1.1); opacity: 0.5; }
+  50% { transform: translateY(-40px) rotate(180deg) scale(0.9); opacity: 0.3; }
+  75% { transform: translateY(-20px) rotate(270deg) scale(1.05); opacity: 0.4; }
+}
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+@media (max-width: 768px) {
+  .hero { padding: 40px 15px 60px; }
+  .site-logo { font-size: 22px; margin-bottom: 15px; }
+  .site-logo .logo-icon { width: 40px; height: 40px; font-size: 16px; }
+  .hero h1 { font-size: 24px; margin-bottom: 10px; }
+  .hero p { font-size: 14px; line-height: 1.6; }
+  .hero button { padding: 12px 30px; font-size: 14px; margin-top: 15px; }
+  .section { padding: 30px 15px; }
+  .section h2 { font-size: 20px; margin-bottom: 15px; }
+  .cards { grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
+  .card { padding: 20px 15px; }
+  .card h3 { font-size: 16px; }
+  .card p { font-size: 13px; }
+  .stats { gap: 12px; margin-top: 15px; }
+  .stat-card { width: 100%; padding: 15px; }
+  .stat-card h3 { font-size: 16px; }
+  .stat-card p { font-size: 13px; }
+  .reviews { grid-template-columns: 1fr; gap: 12px; }
+  .review-card { padding: 15px; }
+  .review-card h4 { font-size: 14px; }
+  .review-card p { font-size: 12px; }
+  .social-icons-bg { display: none; }
+  .animated-bg::before { animation-duration: 60s; }
+  .animated-bg::after { animation-duration: 12s; }
+}
+@media (max-width: 480px) {
+  .hero { padding: 30px 10px 40px; }
+  .site-logo { font-size: 18px; flex-direction: column; gap: 5px; }
+  .hero h1 { font-size: 20px; }
+  .hero p { font-size: 13px; }
+  .hero button { padding: 10px 25px; font-size: 13px; }
+  .section h2 { font-size: 18px; }
+  .card { padding: 15px 12px; }
+  .stat-card { padding: 12px; }
+}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<link rel="stylesheet" href="mobile-performance.css">
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="social-icons-bg">
+  <i class="fab fa-facebook social-icon"></i>
+  <i class="fab fa-instagram social-icon"></i>
+  <i class="fab fa-twitter social-icon"></i>
+  <i class="fab fa-youtube social-icon"></i>
+  <i class="fab fa-whatsapp social-icon"></i>
+  <i class="fab fa-linkedin social-icon"></i>
+  <i class="fab fa-snapchat social-icon"></i>
+  <i class="fab fa-pinterest social-icon"></i>
+</div>
+
+<section class="hero">
+  <div class="site-logo">
+    <div class="logo-icon">✨</div>
+    <span>service galaxy</span>
+  </div>
+  <h1>خدمات احترافية للسوشيال ميديا مع <span class="en">service galaxy</span></h1>
+  <p>نقدم حلولًا متكاملة لزيادة المتابعين، الإعجابات، المشاهدات، والتعليقات لجميع منصات التواصل الاجتماعي، بأسلوب احترافي يعزز التفاعل الحقيقي ويقوي حضورك الرقمي بالاضافة الى امكانية الاشتراك فى التطبيقات والمواقع المدفوعة وتوثيق الحسابات .</p>
+  <button onclick="location.href='register.html'">ابدأ الآن</button>
+</section>
+
+<section class="section">
+  <h2>أرقام وإحصائيات اليوم</h2>
+  <div class="stats">
+    <div class="stat-card"><h3>طلبات مكتملة اليوم</h3><p>18,542</p></div>
+    <div class="stat-card"><h3>الحسابات الجديدة اليوم</h3><p>16,780</p></div>
+    <div class="stat-card"><h3>المسجلين على الموقع</h3><p>450,000</p></div>
+    <div class="stat-card"><h3>دول نخدمها</h3><p id="countriesCount">7 دول</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>الخدمات التي نقدمها</h2>
+  <div class="cards">
+    <div class="card"><h3>زيادة المتابعين</h3><p>رفع عدد المتابعين لحساباتك على مختلف المنصات بشكل منظم يعزز الثقة والمصداقية.</p></div>
+    <div class="card"><h3>زيادة الإعجابات</h3><p>تحسين معدل التفاعل على المنشورات وزيادة الإعجابات بشكل متوازن واحترافي.</p></div>
+    <div class="card"><h3>زيادة المشاهدات</h3><p>دعم الفيديوهات والقصص بمشاهدات عالية ترفع من وصول المحتوى وانتشاره.</p></div>
+    <div class="card"><h3>التعليقات والتفاعل</h3><p>تعزيز التفاعل من خلال تعليقات تزيد من قوة الحساب وجاذبيته.</p></div>
+    <div class="card"><h3>تحليل جودة المحتوى</h3><p>تقييم النصوص والكابشنات لمعرفة جاهزيتها للنشر والتفاعل المتوقع.</p></div>
+    <div class="card"><h3>مؤشر خطر الحظر</h3><p>تعرّف إذا كان محتواك قد يواجه خطر الحظر أو تصنيفه كمحتوى C قبل النشر.</p></div>
+    <div class="card"><h3>قرار النشر</h3><p>نظام ذكي يقدم نصائح دقيقة حول ما إذا كان المحتوى مناسب للنشر أو يحتاج تعديل.</p></div>
+    <div class="card"><h3>جاهزية المنشور</h3><p>قياس شامل لمدى جاهزية المنشورات الخاصة بك مع نصائح لتحسين التفاعل.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>آراء العملاء</h2>
+  <div class="reviews">
+    <div class="review-card"><h4>أحمد س.</h4><p>خدمات رائعة جداً، التفاعل على حسابي زاد بشكل كبير. أنصح الجميع بتجربة service galaxy!</p></div>
+    <div class="review-card"><h4>ليلى م.</h4><p>التحليلات دقيقة جداً وساعدتني أعرف أفضل وقت للنشر. سعيد جدًا بالنتائج.</p></div>
+    <div class="review-card"><h4>محمد ع.</h4><p>منصة ممتازة وسهلة الاستخدام، كل الأدوات موجودة وكلها عملية.</p></div>
+    <div class="review-card"><h4>سارة ف.</h4><p>الاستجابة سريعة والخدمات مفيدة، الموقع أعطاني بيانات دقيقة حول حسابي.</p></div>
+    <div class="review-card"><h4>نور ط.</h4><p>المنصة ساعدتني أرفع مستوى المحتوى وزاد التفاعل على منشوراتي بشكل واضح.</p></div>
+    <div class="review-card"><h4>ياسر ك.</h4><p>خدمات احترافية وسهلة، أرى الفرق الكبير بعد استخدام service galaxy.</p></div>
+    <div class="review-card"><h4>مها ن.</h4><p>أدوات تحليل المحتوى كانت دقيقة جدًا وساعدتني أخطط لمنشوراتي المستقبلية.</p></div>
+    <div class="review-card"><h4>رامي ح.</h4><p>موقع ممتاز يعطي بيانات واقعية، أنصح كل من يريد تحسين حساباته الاجتماعية.</p></div>
+  </div>
+</section>
+<section class="hero">
+  <h1>ابدأ رحلتك الرقمية الآن</h1>
+  <p>انضم إلى آلاف العملاء الذين اختاروا <span class="en">service galaxy</span> كشريك موثوق لخدمات السوشيال ميديا.</p>
+  <button onclick="location.href='register.html'">ابدأ الآن</button>
+</section>
+<footer>
+  © 2025 <span class="en">service galaxy</span> – جميع الحقوق محفوظة
+</footer>
+
+<script>
+let statsInterval;
+document.addEventListener('DOMContentLoaded', function() {
+    const isMobile = window.innerWidth <= 768;
+    if (!isMobile) {
+        setTimeout(() => {
+            loadDynamicCounters();
+            startCounterAnimation();
+        }, 300);
+        statsInterval = setInterval(updateCounters, 60000);
+    }
+});
+
+function loadDynamicCounters() {
+    const lastReset = localStorage.getItem('lastStatsReset');
+    const now = Date.now();
+    const twentyFourHours = 24 * 60 * 60 * 1000;
+    
+    let globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    
+    if (!lastReset || (now - parseInt(lastReset)) >= twentyFourHours) {
+        globalStats = {
+            completedOrders: Math.floor(Math.random() * 5000) + 15000,
+            happyClients: Math.floor(Math.random() * 5000) + 15000,
+            totalUsers: globalStats?.totalUsers || 450000,
+            countriesServed: 7
+        };
+        localStorage.setItem('lastStatsReset', now.toString());
+    }
+    
+    if (!globalStats) {
+        globalStats = {
+            completedOrders: 18542,
+            happyClients: 16780,
+            totalUsers: 450000,
+            countriesServed: 7
+        };
+    }
+    
+    localStorage.setItem('globalStats', JSON.stringify(globalStats));
+    updateStatsDisplay(globalStats);
+}
+
+function updateStatsDisplay(stats) {
+    const statsCards = document.querySelectorAll('.stat-card p');
+    if (statsCards.length >= 4) {
+        statsCards[0].textContent = stats.completedOrders.toLocaleString();
+        statsCards[1].textContent = stats.happyClients.toLocaleString();
+        statsCards[2].textContent = stats.totalUsers.toLocaleString();
+        statsCards[3].textContent = stats.countriesServed + ' دول';
+    }
+}
+
+function startCounterAnimation() {
+    const statNumbers = document.querySelectorAll('.stat-card p');
+    statNumbers.forEach((element, index) => {
+        const text = element.textContent;
+        const targetValue = parseInt(text.replace(/,/g, '')) || 0;
+        animateNumber(element, 0, targetValue, 1500 + index * 200);
+    });
+}
+
+function animateNumber(element, start, end, duration) {
+    const startTime = performance.now();
+    
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const current = Math.floor(start + (end - start) * progress);
+        element.textContent = current.toLocaleString();
+        
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        }
+    }
+    
+    requestAnimationFrame(update);
+}
+
+function updateCounters() {
+    const globalStats = JSON.parse(localStorage.getItem('globalStats'));
+    if (globalStats) {
+        globalStats.completedOrders += Math.floor(Math.random() * 10) + 1;
+        globalStats.happyClients += Math.floor(Math.random() * 8) + 1;
+        globalStats.totalUsers += Math.floor(Math.random() * 50) + 10;
+        localStorage.setItem('globalStats', JSON.stringify(globalStats));
+        updateStatsDisplay(globalStats);
+    }
+}
+
+window.addEventListener('beforeunload', () => {
+    if (statsInterval) clearInterval(statsInterval);
+});
+</script></body>
+</html>
+
+
+

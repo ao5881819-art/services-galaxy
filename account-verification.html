@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>ReachPro | توثيق الحسابات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="responsive-universal.css">
+<link rel="stylesheet" href="mobile-optimized.css">
+<script src="فاير بيز"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+.container{
+  width:90%;
+  max-width:650px;
+  background:#111;
+  margin:50px 0;
+  padding:30px;
+  border-radius:22px;
+  box-shadow:0 0 20px rgba(52,152,219,.5);
+}
+h1{
+  text-align:center;
+  color:#3498db;
+  margin-bottom:20px;
+}
+label{
+  display:block;
+  margin:14px 0 6px;
+  font-weight:600;
+}
+input, select, textarea{
+  width:100%;
+  padding:11px;
+  border:none;
+  border-radius:8px;
+  background:#1b1b1b;
+  color:#fff;
+  font-size:15px;
+}
+input[type="file"]{
+  padding:7px;
+}
+textarea{resize:none;height:90px}
+input::placeholder, textarea::placeholder{color:#888}
+
+.price-box{
+  margin-top:20px;
+  padding:15px;
+  background:#0d1c2b;
+  border:1px solid #3498db;
+  border-radius:10px;
+  font-size:18px;
+  text-align:center;
+  color:#00ffff;
+  font-weight:700;
+}
+
+.submit-btn{
+  width:100%;
+  margin-top:25px;
+  padding:14px;
+  background:#3498db;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+.submit-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(52,152,219,.7);
+}
+
+.note{
+  font-size:12px;
+  color:#aaa;
+  margin-top:4px;
+  margin-bottom:10px;
+}
+</style>
+<link rel="stylesheet" href="responsive-universal.css">
+</head>
+
+<body>
+
+<!-- Social Media Icons Background -->
+<div class="social-icons-bg"></div>
+
+<div class="container">
+  <h1>طلب توثيق حساب</h1>
+
+  <form id="verifyForm" enctype="multipart/form-data">
+
+    <label>المنصة</label>
+    <select id="platform" required onchange="updateAccountLinkPlaceholder()">
+      <option value="">اختر المنصة</option>
+      <option value="instagram">إنستجرام</option>
+      <option value="facebook">فيسبوك</option>
+      <option value="tiktok">تيك توك</option>
+      <option value="twitter">تويتر (X)</option>
+      <option value="youtube">يوتيوب</option>
+      <option value="snapchat">سناب شات</option>
+      <option value="linkedin">لينكدإن</option>
+      <option value="pinterest">بينتيريست</option>
+      <option value="reddit">ريديت</option>
+      <option value="tumblr">تامبلر</option>
+      <option value="whatsapp">واتساب</option>
+      <option value="telegram">تيليجرام</option>
+      <option value="discord">ديسكورد</option>
+    </select>
+
+    <label>رابط الحساب</label>
+    <input type="url" id="accountLink" placeholder="اختر المنصة أولاً" pattern="https?://(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)" title="أدخل رابط حسابك من المنصة المختارة" required>
+
+    <label>الاسم الكامل</label>
+    <input type="text" id="fullName" placeholder="الاسم الثلاثي (مثال: أحمد محمد علي)" pattern="[أ-ى\s]{2,}\s[أ-ى\s]{2,}\s[أ-ى\s]{2,}" title="يرجى إدخال الاسم الثلاثي الكامل (3 كلمات على الأقل)" required>
+
+    <label>نوع الحساب</label>
+    <select id="accountType" required>
+      <option value="">اختر نوع الحساب</option>
+      <option value="شخصي">شخصي</option>
+      <option value="بيزنس">بيزنس / شركة</option>
+      <option value="صانع محتوى">صانع محتوى</option>
+      <option value="شخصية عامة">شخصية عامة</option>
+    </select>
+
+    <label>عدد المتابعين</label>
+    <input type="number" placeholder="مثال: 25000" pattern="[0-9]+" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+
+    <label>صورة بطاقة الهوية</label>
+    <input type="file" accept=".jpg,.jpeg,.png" required>
+    <div class="note">
+      <strong style="color: #e74c3c;">⚠️ هام جداً:</strong> يرجى رفع صورة واضحة من بطاقة الهوية <strong>الخاصة بك</strong> للتحقق من الحساب. سيتم مقارنة الاسم في الصورة بالاسم المدخل في النموذج.
+      <div class="logo">
+        <div class="logo-icon">✨</div>
+        <span>service galaxy</span>
+      </div>
+      <div class="logo-desc">Digital Excellence Agency</div>
+      سنقوم بمعالجة طلبك بعناية لضمان أفضل فرصة للتوثيق
+    </div>
+
+    <div class="price-box" id="priceBox">
+      السعر: --
+    </div>
+
+    <button type="button" class="submit-btn" onclick="validateAndGoToPayment()">الانتقال للدفع</button>
+
+  </form>
+</div>
+
+<script>
+// دالة تحديث placeholder حسب المنصة المختارة
+function updateAccountLinkPlaceholder() {
+  const platform = document.getElementById("platform").value;
+  const accountLinkInput = document.getElementById("accountLink");
+  
+  const placeholders = {
+    "instagram": "https://instagram.com/username",
+    "facebook": "https://facebook.com/page-name",
+    "tiktok": "https://tiktok.com/@username",
+    "twitter": "https://twitter.com/username",
+    "youtube": "https://youtube.com/channel-name",
+    "snapchat": "https://snapchat.com/add/username",
+    "linkedin": "https://linkedin.com/in/username",
+    "pinterest": "https://pinterest.com/username",
+    "reddit": "https://reddit.com/user/username",
+    "tumblr": "https://username.tumblr.com",
+    "whatsapp": "رقم الهاتف (مع رمز الدولة)",
+    "telegram": "https://t.me/username",
+    "discord": "https://discord.gg/invite-code"
+  };
+  
+  accountLinkInput.placeholder = placeholders[platform] || "اختر المنصة أولاً";
+}
+
+// تحديث الأسعار حسب نوع الحساب
+const accountTypeSelect = document.getElementById('accountType');
+const priceBox = document.getElementById('priceBox');
+
+accountTypeSelect.addEventListener('change', function() {
+  const type = this.value;
+  let price = 0;
+  
+  switch(type) {
+    case 'شخصي':
+      price = 100;
+      break;
+    case 'بيزنس':
+      price = 200;
+      break;
+    case 'صانع محتوى':
+      price = 150;
+      break;
+    case 'شخصية عامة':
+      price = 120;
+      break;
+    default:
+      price = 0;
+  }
+  
+  priceBox.innerText = "السعر: " + price + " جنيه";
+});
+
+// دالة التحقق من الاسم الثلاثي
+function validateFullName() {
+  const fullNameInput = document.getElementById("fullName");
+  const fullName = fullNameInput.value.trim();
+  
+  // التحقق من أن الاسم مكون من 3 كلمات على الأقل
+  const nameWords = fullName.split(/\s+/);
+  
+  if (nameWords.length < 3) {
+    fullNameInput.setCustomValidity("يرجى إدخال الاسم الثلاثي الكامل (3 كلمات على الأقل)");
+    return false;
+  } else {
+    fullNameInput.setCustomValidity("");
+    return true;
+  }
+}
+
+// إضافة مستمع حدث لحقل الاسم
+document.addEventListener('DOMContentLoaded', function() {
+  const fullNameInput = document.getElementById("fullName");
+  if (fullNameInput) {
+    fullNameInput.addEventListener('input', validateFullName);
+    fullNameInput.addEventListener('blur', validateFullName);
+  }
+  
+  priceBox.innerText = "السعر: --";
+});
+
+// أسعار ثابتة للتوثيق بعد التخفيض
+const verificationPrices = {
+  "شخصي": 250,
+  "بيزنس": 400,
+  "صانع محتوى": 350,
+  "شخصية عامة": 500
+};
+
+// دالة التحقق من جميع الحقول والانتقال للدفع
+function validateAndGoToPayment() {
+  console.log('Payment button clicked');
+  
+  // جمع البيانات من الفورم
+  const platform = document.getElementById("platform").value;
+  const accountLink = document.getElementById("accountLink").value;
+  const fullName = document.getElementById("fullName").value;
+  const accountType = document.getElementById("accountType").value;
+  const followers = document.querySelector('input[placeholder="مثال: 25000"]').value;
+  const idCardInput = document.querySelector('input[type="file"]');
+
+  console.log('Form data:', { platform, accountLink, fullName, accountType, followers });
+
+  // التحقق من الحقول المطلوبة
+  if (!platform) {
+    alert("يرجى اختيار المنصة");
+    return;
+  }
+
+  if (!accountLink) {
+    alert("يرجى إدخال رابط الحساب");
+    return;
+  }
+
+  if (!fullName) {
+    alert("يرجى إدخال الاسم الثلاثي");
+    return;
+  }
+
+  // التحقق من أن الاسم مكون من 3 كلمات على الأقل - هذا هو الشرط الأساسي
+  const nameWords = fullName.trim().split(/\s+/);
+  if (nameWords.length < 3) {
+    alert("❌ يجب أن يكون الاسم مكون من 3 كلمات على الأقل! يرجى إدخال الاسم الثلاثي الكامل للانتقال لصفحة الدفع.");
+    return;
+  }
+
+  if (!accountType) {
+    alert("يرجى اختيار نوع الحساب");
+    return;
+  }
+
+  if (!followers) {
+    alert("يرجى إدخال عدد المتابعين");
+    return;
+  }
+
+  if (!idCardInput.files || idCardInput.files.length === 0) {
+    alert("يرجى رفع صورة بطاقة الهوية");
+    return;
+  }
+
+  // استخلاص السعر بشكل صحيح
+  let price = verificationPrices[accountType] || 0;
+  console.log('Price calculated:', price);
+
+  // حفظ البيانات في localStorage
+  localStorage.setItem("paymentData", JSON.stringify({
+    service: "توثيق الحساب",
+    platform,
+    accountLink,
+    fullName,
+    accountType,
+    followers,
+    price
+  }));
+
+  // الانتقال لصفحة الدفع مع تمرير البيانات عبر URL parameters
+  const paymentUrl = `payment.html?service=account-verification&username=${encodeURIComponent(fullName)}&platform=${encodeURIComponent(platform)}&accountType=${encodeURIComponent(accountType)}&followers=${encodeURIComponent(followers)}&accountLink=${encodeURIComponent(accountLink)}&price=${encodeURIComponent(price)}`;
+  
+  console.log('Redirecting to:', paymentUrl);
+  window.location.href = paymentUrl;
+}
+
+// منع الإرسال التجريبي
+document.getElementById("verifyForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  validateAndGoToPayment();
+});
+
+</script>
+<script src="chat-widget.js"></script>
+
+</body>
+</html>
+
+
